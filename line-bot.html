@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<HTML>
+<HEAD>Line bot configure</HEAD>
+<BODY>
+    <FORM id="submit" onsubmit="event.preventDefault(); intercept();">
+        <INPUT TYPE="TEXT" id="content" value='Received the message "{}"'/>
+        <INPUT TYPE="SUBMIT">
+    </FORM>
+<script type="text/javascript">
+    function intercept() {
+        var text = document.getElementById('content').value;
+        var body = JSON.stringify({
+                message: text,
+            });
+        fetch('{URL}', {
+            method: 'POST',
+            body: body,
+            headers: new Headers({
+                'Content-Type': 'application/json',
+                'Accept': 'text/html',
+            }),
+        });
+    }
+</script>
+</BODY>
+</HTML>
