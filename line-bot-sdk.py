@@ -2,6 +2,7 @@
 
 import os
 from flask import Flask, request, abort
+from flask_cors import CORS
 
 from linebot.v3 import (
     WebhookHandler
@@ -22,6 +23,7 @@ from linebot.v3.webhooks import (
 )
 
 app = Flask(__name__)
+CORS(app)
 
 configuration = Configuration(access_token='{ACCESS_TOKEN}')
 handler = WebhookHandler('{SECRET}')
